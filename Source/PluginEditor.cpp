@@ -1,5 +1,14 @@
 #include "PluginEditor.h"
 
+static juce::Font uiFont (float size, bool bold = false)
+{
+   #if JUCE_MAJOR_VERSION >= 8
+    return juce::Font (juce::FontOptions (size, bold ? juce::Font::bold : juce::Font::plain));
+   #else
+    return juce::Font (size, bold ? juce::Font::bold : juce::Font::plain);
+   #endif
+}
+
 namespace Colours
 {
     const juce::Colour bg       { 0xff111418 };
@@ -75,7 +84,7 @@ Knob::Knob (juce::AudioProcessorValueTreeState& s, const juce::String& id, const
 
     label.setText (text, juce::dontSendNotification);
     label.setJustificationType (juce::Justification::centred);
-    label.setFont (juce::FontOptions (12.0f));
+    label.setFont (uiFont (12.0f));
     addAndMakeVisible (label);
 }
 
@@ -95,7 +104,7 @@ WaveBox::WaveBox (juce::AudioProcessorValueTreeState& s, const juce::String& id,
 
     label.setText (text, juce::dontSendNotification);
     label.setJustificationType (juce::Justification::centred);
-    label.setFont (juce::FontOptions (12.0f));
+    label.setFont (uiFont (12.0f));
     addAndMakeVisible (label);
 }
 
@@ -188,12 +197,12 @@ void UskaerBassEditor::paint (juce::Graphics& g)
     // título
     auto top = getLocalBounds().removeFromTop (54).reduced (18, 0);
     g.setColour (Colours::text);
-    g.setFont (juce::FontOptions (24.0f, juce::Font::bold));
+    g.setFont (uiFont (24.0f, true));
     g.drawText ("USKAER", top, juce::Justification::centredLeft);
     g.setColour (Colours::accent);
     g.drawText ("BASS", top.withTrimmedLeft (108), juce::Justification::centredLeft);
     g.setColour (Colours::dim);
-    g.setFont (juce::FontOptions (12.0f));
+    g.setFont (uiFont (12.0f));
     g.drawText ("Progressive & Deep House", top.withTrimmedLeft (180), juce::Justification::centredLeft);
 
     for (auto& sec : sections)
@@ -204,7 +213,7 @@ void UskaerBassEditor::paint (juce::Graphics& g)
         g.setColour (Colours::outline);
         g.drawRoundedRectangle (r, 8.0f, 1.0f);
         g.setColour (Colours::accent);
-        g.setFont (juce::FontOptions (12.0f, juce::Font::bold));
+        g.setFont (uiFont (12.0f, true));
         g.drawText (sec.title, sec.area.reduced (12, 6).removeFromTop (16), juce::Justification::centredLeft);
     }
 }

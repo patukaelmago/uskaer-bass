@@ -29,7 +29,8 @@ juce_add_plugin(UskaerBass
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE
-    VST3_CATEGORIES Instrument Synth)
+    VST3_CATEGORIES Instrument Synth
+    VST3_AUTO_MANIFEST FALSE)
 
 target_sources(UskaerBass PRIVATE
     Source/PluginProcessor.cpp
